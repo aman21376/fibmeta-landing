@@ -2,29 +2,31 @@ import { getStore } from "@netlify/blobs";
 
 const statsStore = getStore("fibmeta-stats");
 
-const corsHeaders = {
+const headers = {
   "Content-Type": "application/json",
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type"
 };
 
-export default async (req) => {
-  if (req.method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: corsHeaders });
+export async function handler(event) {
+  if (event.httpMethod === "OPTIONS") {
+    return { statusCode: 204, headers, body: "" };
   }
 
-  if (req.method !== "POST") {
-    return new Response(JSON.stringify({ error: "Method not allowed" }), {
-      status: 405,
-      headers: corsHeaders
-    });
+  if (event.httpMethod !== "POST") {
+    return {
+      statusCode: 405,
+      headers,
+      body: JSON.stringify({ error: "Method not allowed" })
+    };
   }
 
   try {
-    const payload = await req.json();
+    const payload = JSON.parse(event.body || "{}");
     const visitorId = payload.visitorId || `visitor-${crypto.randomUUID()}`;
-    const summary = (await statsStore.get("summary", { type: "json", consistency: "strong" })) || {
+
+    const summary = (await statsStore.get("summary", { type: "json" })) || {
       totalVisits: 0,
       uniqueVisitors: 0,
       uniqueVisitorIds: [],
@@ -39,14 +41,19 @@ export default async (req) => {
 
     await statsStore.setJSON("summary", summary);
 
-    return new Response(JSON.stringify({ ok: true, visitorId }), {
-      status: 200,
-      headers: corsHeaders
-    });
+    return {
+      statusCode: 200,
+      headers,
+      body: JSON.stringify({ ok: true, visitorId })
+    };
   } catch (error) {
-    return new Response(JSON.stringify({ error: "Failed to track visit" }), {
-      status: 500,
-      headers: corsHeaders
-    });
+    return {
+      statusCode: 500,
+      headers,
+      body: JSON.stringify({
+        error: "Failed to track visit",
+        details: error instanceof Error ? error.message : String(error)
+      })
+    };
   }
-};
+}
