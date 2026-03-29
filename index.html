@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fibmeta | Pre-order Landing Page</title>
+  <meta name="description" content="Fibmeta pre-order landing page with benefits carousel and callback form.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f5efe6;--surface:rgba(255,251,247,.88);--text:#1f2a2a;--muted:#5e6964;--accent:#c46a3c;--accent2:#d79d63;--accent3:#5f8b7a;--border:rgba(136,110,90,.18);--shadow:0 22px 60px rgba(80,58,41,.12);--radius:32px;--radius2:22px;--max:1260px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"DM Sans",sans-serif;color:var(--text);background:
+      radial-gradient(circle at 10% 10%,rgba(196,106,60,.12),transparent 22%),
+      radial-gradient(circle at 90% 15%,rgba(95,139,122,.12),transparent 24%),
+      linear-gradient(180deg,#f8f2ea 0%,#fcfaf7 52%,#f4ede4 100%)}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+      linear-gradient(120deg,rgba(255,255,255,.18),transparent 32%,rgba(255,255,255,.08) 52%,transparent 72%);
+      opacity:.6;animation:pageGlow 16s linear infinite}
+    .page{width:min(calc(100% - 24px),var(--max));margin:28px auto 40px;position:relative;z-index:1}.section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+    .brand-strip{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 22px;margin-bottom:16px;background:linear-gradient(135deg,rgba(255,249,244,.94),rgba(248,243,236,.86));border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .brand-strip::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(95,139,122,.14),transparent 70%)}
+    .brand-name{margin:0;font-family:"Fraunces",serif;font-size:clamp(1.7rem,2.6vw,2.5rem);letter-spacing:.04em;font-weight:700}
+    .brand-line{margin:0;color:var(--text);font-size:clamp(1.05rem,1.5vw,1.22rem);line-height:1.6;font-weight:700;max-width:68ch}
+    .eyebrow{text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-size:.8rem;font-weight:800;margin:0 0 12px}.title{margin:0;font-family:"Fraunces",serif;font-size:clamp(2.4rem,4.8vw,4.8rem);line-height:1.03;font-weight:700}.sub{margin:10px 0 0;color:var(--muted);font-size:1.05rem;line-height:1.7}
+    .carousel-wrap{padding:24px}.carousel-shell{display:grid;gap:18px}.carousel-stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:18px;align-items:stretch}.visual-stack{position:relative;min-height:100%}.slide{display:none;height:100%}.slide.active{display:block;animation:fadeUp .55s ease}
+    .media{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#f7eee5,#edf3ef);border:1px solid var(--border);height:100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}.media::after{content:"";position:absolute;inset:0;background:linear-gradient(140deg,rgba(255,255,255,.18),transparent 34%,transparent 60%,rgba(255,255,255,.14));pointer-events:none}.media img{width:100%;height:100%;object-fit:contain;display:block;background:transparent;animation:softFloat 7s ease-in-out infinite}.badge{position:absolute;top:16px;left:16px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.48);color:var(--accent3);font-weight:800;backdrop-filter:blur(8px)}
+    .copy{padding:0;display:flex;align-items:stretch;height:100%}.copy-card{width:100%;padding:22px 22px 20px;border:1px solid var(--border);border-radius:24px;background:linear-gradient(180deg,#fffaf6,#f8f7f2);display:grid;grid-template-rows:auto auto auto 1fr;position:relative;overflow:hidden;animation:cardBreathe 7s ease-in-out infinite}.copy-card::before{content:"";position:absolute;inset:auto -60px -60px auto;width:180px;height:180px;background:radial-gradient(circle,rgba(196,106,60,.10),transparent 70%)}
+    .copy-title{margin:0;font-family:"Fraunces",serif;font-size:clamp(1.9rem,2.8vw,2.7rem);line-height:1.08;font-weight:700}.copy-text{margin:12px 0 0;color:var(--text);font-size:1.06rem;line-height:1.7;max-width:34ch;font-weight:700}.copy-points{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}.copy-points li{min-height:96px;padding:16px 16px;border-radius:18px;background:linear-gradient(180deg,rgba(255,250,246,.98),rgba(247,243,237,.94));border:1px solid rgba(196,106,60,.16);color:#34403d;font-size:1.05rem;line-height:1.35;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;transform:translateY(0);animation:staggerIn .5s ease both;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.copy-points li:hover{transform:translateY(-3px);box-shadow:0 12px 22px rgba(95,139,122,.12);border-color:rgba(95,139,122,.26)}.copy-points li:nth-child(1){animation-delay:.08s}.copy-points li:nth-child(2){animation-delay:.14s}.copy-points li:nth-child(3){animation-delay:.2s}.copy-points li:nth-child(4){animation-delay:.26s}.copy-points li:nth-child(5){animation-delay:.32s}.copy-points li:nth-child(6){animation-delay:.38s}
+    .cta-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.dots{display:flex;gap:10px}.dots button{width:11px;height:11px;border:0;border-radius:50%;background:#d9cfc4;cursor:pointer;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}.dots button.active{background:var(--accent3);transform:scale(1.18);box-shadow:0 0 0 4px rgba(95,139,122,.14)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;text-decoration:none;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 12px 24px rgba(196,106,60,.24);transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 16px 28px rgba(196,106,60,.28);filter:saturate(1.04)}
+    .brand-btn{min-height:54px;padding:14px 28px;font-size:1rem;font-weight:800;white-space:nowrap}
+    .hero-btn{min-height:60px;padding:16px 38px;font-size:1.08rem;font-weight:900;min-width:240px}
+    .form-wrap{margin-top:14px;padding:26px}.center{text-align:center;max-width:1120px;margin:0 auto}.form-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:start;margin-top:14px}
+    .panel{padding:22px;border:1px solid var(--border);border-radius:28px;background:linear-gradient(180deg,#fff8f2,#fbf8f3)}.label{margin:0 0 10px;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;font-weight:800;color:var(--accent)}
+    .chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{padding:11px 16px;border-radius:999px;border:1px solid #ddd4cd;background:#fff;color:#54605b;font:inherit;cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}.chips button:hover{transform:translateY(-1px);border-color:rgba(95,139,122,.35)}.chips button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+    .product-showcase{margin-top:14px}.main-product{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#f8efe7,#eef4f0);border:1px solid var(--border);aspect-ratio:1/.82;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}.main-product img,.thumb-card img{width:100%;height:100%;object-fit:contain;display:block;background:transparent}
+    .thumb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.thumb-card{border-radius:18px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(135deg,#f8efe7,#eef4f0);aspect-ratio:1/1;cursor:pointer;opacity:.82;transform:scale(.98);transition:opacity .25s ease,transform .25s ease,box-shadow .25s ease,border-color .25s ease}.thumb-card.active{opacity:1;transform:scale(1);box-shadow:0 10px 22px rgba(95,139,122,.14);border-color:rgba(95,139,122,.28)}
+    .summary{margin-top:18px;padding:18px;border-radius:22px;background:rgba(255,255,255,.82);border:1px solid var(--border)}.summary p{margin:0;color:var(--muted);line-height:1.8}
+    form{display:grid;gap:14px}label.field{display:grid;gap:8px;font-weight:700}input,textarea{min-height:52px;padding:14px 16px;border-radius:18px;border:1px solid #e4d9cf;background:rgba(255,255,255,.96);color:var(--text);font:inherit;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}input:focus,textarea:focus{outline:none;border-color:rgba(95,139,122,.42);box-shadow:0 0 0 4px rgba(95,139,122,.10)}textarea{min-height:110px;resize:vertical}.note{margin:6px 0 0;color:var(--muted);line-height:1.6}.msg{margin:0;padding:14px 16px;border-radius:16px;background:rgba(95,139,122,.14);color:#275236;font-weight:700}.hidden{display:none}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes staggerIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes pageGlow{from{transform:translateX(-15%)}to{transform:translateX(15%)}}@keyframes cardBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+    @media (max-width:980px){.brand-strip,.carousel-stage,.form-grid{grid-template-columns:1fr}.brand-strip{align-items:flex-start;justify-content:flex-start;flex-direction:column}.visual-stack{max-width:680px}.copy{padding-right:0}.hero-btn{width:100%}.brand-btn{width:100%}}
+    @media (max-width:640px){
+      .page{width:min(calc(100% - 14px),var(--max));margin:10px auto 20px}
+      .section{border-radius:22px}
+      .brand-strip,.carousel-wrap,.form-wrap{padding:14px}
+      .brand-strip{gap:12px;margin-bottom:12px}
+      .brand-name{font-size:1.75rem}
+      .brand-line{font-size:.96rem;line-height:1.5}
+      .title{font-size:clamp(1.8rem,8.5vw,2.65rem);line-height:1.05}
+      .copy-title{font-size:1.7rem}
+      .carousel-shell{gap:12px}
+      .carousel-stage{gap:12px}
+      .copy-card{padding:16px}
+      .copy-text{font-size:.95rem;max-width:none}
+      .copy-points{grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+      .copy-points li{min-height:78px;font-size:.9rem;padding:12px 10px}
+      .cta-row{gap:10px}
+      .hero-btn{min-height:54px;padding:14px 18px;min-width:0;width:100%}
+      .brand-btn{min-height:50px;padding:13px 18px;width:100%}
+      .form-wrap{margin-top:10px}
+      .center{max-width:none}
+      .form-grid{gap:12px;margin-top:10px}
+      .panel{padding:14px;border-radius:22px}
+      form{gap:12px}
+      .chips{gap:8px}
+      .chips button{flex:1 1 calc(50% - 8px);text-align:center;padding:10px 12px;font-size:.95rem}
+      .product-showcase{margin-top:10px}
+      .main-product{aspect-ratio:1/.72;border-radius:20px}
+      .thumb-grid{gap:8px;margin-top:8px}
+      .thumb-card{border-radius:14px}
+      .summary{padding:12px 14px;margin-top:12px}
+      .summary p{line-height:1.65;font-size:.94rem}
+      .field input,.field textarea,input,textarea{font-size:16px}
+      textarea{min-height:92px}
+      .media{height:auto}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="brand-strip">
+      <div>
+        <h2 class="brand-name">FIBMETA</h2>
+        <p class="brand-line">Daily fiber drink mix with psyllium husk in easy single-serve sachets for simple everyday digestion support.</p>
+      </div>
+      <a class="btn brand-btn" href="#preorder">Pre-order</a>
+    </div>
+
+    <section class="section carousel-wrap">
+      <div class="carousel-shell">
+        <div class="carousel-stage">
+          <div class="visual-stack">
+            <div class="slide active">
+              <div class="media">
+                <span class="badge">01</span>
+                <img src="./images/benefit-1.jpeg" alt="Fibmeta benefit image 1">
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="media">
+                <span class="badge">02</span>
+                <img src="./images/benefit-2.jpeg" alt="Fibmeta benefit image 2">
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="media">
+                <span class="badge">03</span>
+                <img src="./images/benefit-3.jpeg" alt="Fibmeta benefit image 3">
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="media">
+                <span class="badge">04</span>
+                <img src="./images/benefit-4.jpeg" alt="Fibmeta benefit image 4">
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="media">
+                <span class="badge">05</span>
+                <img src="./images/benefit-5.jpeg" alt="Fibmeta benefit image 5">
+              </div>
+            </div>
+          </div>
+
+          <div class="copy">
+            <div class="copy-card">
+              <p class="eyebrow">Why Fibmeta</p>
+              <h2 class="copy-title">Simple daily fiber support.</h2>
+              <p class="copy-text">Fibmeta is made for easy everyday use. Pick your flavor, choose your pack, and place a pre-order for a callback.</p>
+              <ul class="copy-points">
+                <li>Psyllium husk based</li>
+                <li>Single-serve sachets</li>
+                <li>3 flavors available</li>
+                <li>2 pack sizes to choose from</li>
+                <li>Supports digestion</li>
+                <li>Helps you feel lighter</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <div class="dots" id="dots"></div>
+          <a class="btn hero-btn" href="#preorder">Place Pre-order</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="preorder" class="section form-wrap">
+      <div class="center">
+        <p class="eyebrow">Pre-order Lead Form</p>
+        <h2 class="title">Choose your flavor and pack, then share your details for a callback today.</h2>
+      </div>
+
+      <div class="form-grid">
+        <aside class="panel">
+          <p class="label">Flavor</p>
+          <div class="chips">
+            <button type="button" class="active" data-target="flavor" data-value="Zesty Orange">Zesty Orange</button>
+            <button type="button" data-target="flavor" data-value="Mix Fruit Punch">Mix Fruit Punch</button>
+            <button type="button" data-target="flavor" data-value="Awesome Anaar">Awesome Anaar</button>
+          </div>
+
+          <p class="label" style="margin-top:18px">Pack Size</p>
+          <div class="chips">
+            <button type="button" class="active" data-target="pack" data-value="225g - 15 sachets x 15g - Rs 299">225g</button>
+            <button type="button" data-target="pack" data-value="450g - 30 sachets x 15g - Rs 499">450g</button>
+          </div>
+
+          <div class="product-showcase">
+            <div class="main-product">
+              <img id="mainProductImage" src="./images/product-1.jpeg" alt="Main product image">
+            </div>
+            <div class="thumb-grid" id="productThumbs">
+              <button class="thumb-card" type="button" data-product-index="1" data-flavor="Mix Fruit Punch">
+                <img src="./images/product-2.jpeg" alt="Product image 2">
+              </button>
+              <button class="thumb-card" type="button" data-product-index="2" data-flavor="Awesome Anaar">
+                <img src="./images/product-3.jpeg" alt="Product image 3">
+              </button>
+              <button class="thumb-card" type="button" data-product-index="3" data-scroll="true">
+                <img src="./images/product-4.jpeg" alt="Product image 4">
+              </button>
+            </div>
+          </div>
+
+          <div class="summary">
+            <p>Selected flavor: <strong id="showFlavor">Zesty Orange</strong></p>
+            <p>Selected pack: <strong id="showPack">225g - 15 sachets x 15g - Rs 299</strong></p>
+          </div>
+        </aside>
+
+        <form id="leadForm">
+          <input type="hidden" id="flavorInput" name="flavor" value="Zesty Orange">
+          <input type="hidden" id="packInput" name="packSize" value="225g - 15 sachets x 15g - Rs 299">
+
+          <label class="field">Name *<input id="name" name="name" required placeholder="Your full name"></label>
+          <label class="field">Mobile Number *<input id="mobile" name="mobile" required placeholder="10-digit mobile number" pattern="[0-9]{10}"></label>
+          <label class="field">Pin Code<input id="pincode" name="pincode" placeholder="Pin code" pattern="[0-9]{6}"></label>
+          <label class="field">Email ID<input id="email" name="email" type="email" placeholder="name@example.com"></label>
+          <label class="field">Other Concerns/Query<textarea id="concerns" name="concerns" placeholder="Share any questions or concerns"></textarea></label>
+
+          <button class="btn" type="submit">Pre-order (Get a Call Back)</button>
+          <p class="note">Leads are saved in the browser and can also be sent to your team by adding a webhook URL in this file.</p>
+          <p id="msg" class="msg hidden">Thank you. Our team will call you back soon.</p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const dots = document.getElementById("dots");
+    const leadForm = document.getElementById("leadForm");
+    const flavorInput = document.getElementById("flavorInput");
+    const packInput = document.getElementById("packInput");
+    const showFlavor = document.getElementById("showFlavor");
+    const showPack = document.getElementById("showPack");
+    const msg = document.getElementById("msg");
+    const mainProductImage = document.getElementById("mainProductImage");
+    const productThumbs = [...document.querySelectorAll(".thumb-card")];
+    const storageKey = "fibmeta-preorder-leads";
+    const visitKey = "fibmeta-visit-stats";
+    const visitorKey = "fibmeta-visitor-id";
+    const webhookUrl = "";
+    let active = 0;
+    let timer;
+    let activeProduct = 0;
+    let productTimer;
+    const productImages = [
+      { src: "./images/product-1.jpeg", alt: "Product image 1", flavor: "Zesty Orange" },
+      { src: "./images/product-2.jpeg", alt: "Product image 2", flavor: "Mix Fruit Punch" },
+      { src: "./images/product-3.jpeg", alt: "Product image 3", flavor: "Awesome Anaar" },
+      { src: "./images/product-4.jpeg", alt: "Product image 4", flavor: "" }
+    ];
+
+    function setSlide(index) {
+      active = index;
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
+      [...dots.children].forEach((dot, i) => dot.classList.toggle("active", i === index));
+    }
+
+    function startCarousel() {
+      timer = window.setInterval(() => setSlide((active + 1) % slides.length), 2500);
+    }
+
+    function renderProductThumbs() {
+      const visibleThumbs = productImages
+        .map((item, index) => ({ ...item, index }))
+        .filter((item) => item.index !== activeProduct)
+        .slice(0, 3);
+
+      productThumbs.forEach((button, thumbIndex) => {
+        const item = visibleThumbs[thumbIndex];
+        if (!item) return;
+        button.dataset.productIndex = item.index;
+        if (item.flavor) {
+          button.dataset.flavor = item.flavor;
+          delete button.dataset.scroll;
+        } else {
+          button.dataset.scroll = "true";
+          delete button.dataset.flavor;
+        }
+        button.classList.toggle("active", thumbIndex === 0);
+        const image = button.querySelector("img");
+        image.src = item.src;
+        image.alt = item.alt;
+      });
+    }
+
+    function setProduct(index) {
+      activeProduct = index;
+      const item = productImages[index];
+      mainProductImage.src = item.src;
+      mainProductImage.alt = item.alt;
+      renderProductThumbs();
+    }
+
+    function startProductCarousel() {
+      productTimer = window.setInterval(() => setProduct((activeProduct + 1) % productImages.length), 4000);
+    }
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("aria-label", "Show benefit " + (index + 1));
+      dot.addEventListener("click", () => {
+        window.clearInterval(timer);
+        setSlide(index);
+        startCarousel();
+      });
+      dots.appendChild(dot);
+    });
+
+    function updateChoice(target, value) {
+      document.querySelectorAll('[data-target="' + target + '"]').forEach((button) => {
+        button.classList.toggle("active", button.dataset.value === value);
+      });
+      if (target === "flavor") {
+        flavorInput.value = value;
+        showFlavor.textContent = value;
+      } else {
+        packInput.value = value;
+        showPack.textContent = value;
+      }
+    }
+
+    document.querySelectorAll("[data-target]").forEach((button) => {
+      button.addEventListener("click", () => updateChoice(button.dataset.target, button.dataset.value));
+    });
+
+    document.querySelectorAll("[data-flavor]").forEach((button) => {
+      button.addEventListener("click", () => {
+        updateChoice("flavor", button.dataset.flavor);
+        document.getElementById("preorder").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.querySelectorAll("[data-scroll]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.getElementById("preorder").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    productThumbs.forEach((button) => {
+      button.addEventListener("click", () => {
+        window.clearInterval(productTimer);
+        setProduct(Number(button.dataset.productIndex));
+        startProductCarousel();
+        if (button.dataset.flavor) {
+          updateChoice("flavor", button.dataset.flavor);
+        }
+      });
+    });
+
+    async function sendLead(lead) {
+      await fetch("/.netlify/functions/submit-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lead)
+      });
+
+      if (!webhookUrl) return;
+      await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(lead)
+      });
+    }
+
+    function trackVisit() {
+      const stats = JSON.parse(localStorage.getItem(visitKey) || '{"total":0,"unique":0,"visitors":[],"events":[]}');
+      let visitorId = localStorage.getItem(visitorKey);
+      if (!visitorId) {
+        visitorId = "visitor-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+        localStorage.setItem(visitorKey, visitorId);
+      }
+      stats.total += 1;
+      if (!stats.visitors.includes(visitorId)) {
+        stats.visitors.push(visitorId);
+        stats.unique += 1;
+      }
+      stats.events.push({ type: "visit", visitorId, visitedAt: new Date().toISOString() });
+      localStorage.setItem(visitKey, JSON.stringify(stats));
+      fetch("/.netlify/functions/track-visit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visitorId })
+      }).catch(() => {});
+    }
+
+    leadForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const lead = {
+        name: document.getElementById("name").value.trim(),
+        mobile: document.getElementById("mobile").value.trim(),
+        flavor: flavorInput.value,
+        packSize: packInput.value,
+        pincode: document.getElementById("pincode").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        concerns: document.getElementById("concerns").value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        saved.push(lead);
+        localStorage.setItem(storageKey, JSON.stringify(saved));
+        await sendLead(lead);
+        leadForm.reset();
+        updateChoice("flavor", "Zesty Orange");
+        updateChoice("pack", "225g - 15 sachets x 15g - Rs 299");
+        msg.textContent = "Thank you. Our team will call you back soon.";
+        msg.classList.remove("hidden");
+      } catch (error) {
+        msg.textContent = "Lead saved. Add a webhook URL in this file to send callback requests to your team automatically.";
+        msg.classList.remove("hidden");
+      }
+    });
+
+    setSlide(0);
+    startCarousel();
+    setProduct(0);
+    startProductCarousel();
+    trackVisit();
+  </script>
+</body>
+</html>
