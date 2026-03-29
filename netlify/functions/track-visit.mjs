@@ -1,6 +1,6 @@
-import { getStore } from "@netlify/blobs";
+import { openStore } from "./_store.mjs";
 
-const statsStore = getStore("fibmeta-stats");
+const statsStore = openStore("fibmeta-stats");
 
 const headers = {
   "Content-Type": "application/json",
